@@ -53,7 +53,7 @@ Check on the Hub:
 Set both repos to **Public** in each repo's Settings page. Then tag the dataset:
 
 ```bash
-hf repos tag create riverborn/bangla-tts-benchmark-results v1.0 --repo-type dataset -m "Benchmark v1.0, tested October 2026"
+hf repos tag create riverborn/bangla-tts-benchmark-results v1.0 --repo-type dataset -m "Benchmark v1.0, tested October–November 2026"
 ```
 
 ## Upload without the CLI

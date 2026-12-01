@@ -22,7 +22,7 @@ tags:
 
 Naturalness, A/B, intelligibility, speed, streaming latency and cost for 7
 hosted Bangla text-to-speech models on 211 sentences across 12 domains.
-Tested in October 2026.
+Tested in October–November 2026.
 
 - Interactive report: [riverborn.com/research/bangla-text-to-speech-benchmark](https://riverborn.com/research/bangla-text-to-speech-benchmark)
 - Results data: [riverborn/bangla-tts-benchmark-results](https://huggingface.co/datasets/riverborn/bangla-tts-benchmark-results)

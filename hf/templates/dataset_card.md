@@ -65,7 +65,7 @@ Results of an open benchmark of **7 hosted Bangla (Bengali) text-to-speech
 models** on **211 sentences** across **12 domains**. Native Bangla listeners
 rated every clip for naturalness and compared two pairs of models head to
 head. We also measured intelligibility, cost, and batch and streaming speed.
-Tested in **October 2026**.
+Tested in **October–November 2026**.
 
 - 📈 **Interactive report:** [riverborn.com/research/bangla-text-to-speech-benchmark](https://riverborn.com/research/bangla-text-to-speech-benchmark)
 - 🏆 **Leaderboard:** [riverborn/bangla-tts-leaderboard](https://huggingface.co/spaces/riverborn/bangla-tts-leaderboard)
@@ -286,7 +286,7 @@ them are fictional.
 - **Latency depends on the network.** It was measured on 100 sentences per model from one client setup, against servers in India, Europe and the United States.
 - **Per-domain numbers are noisy.** Domains have 6 to 28 sentences each. Treat naturalness gaps under about 0.3 within a domain as ties.
 - **Prices change.** Costs use list prices from 16 October 2026.
-- A snapshot of these APIs in October 2026. Providers update their models often. Run the benchmark again before you make a purchase decision.
+- A snapshot of these APIs in October–November 2026. Providers update their models often. Run the benchmark again before you make a purchase decision.
 
 ## Conflict of interest
 

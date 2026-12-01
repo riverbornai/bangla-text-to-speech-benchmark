@@ -23,7 +23,7 @@ RESULTS = os.path.join(ROOT, "results", "data")
 HF = os.path.join(ROOT, "hf")
 DIST = os.path.join(HF, "dist")
 
-TESTED = "October 2026"
+TESTED = "October–November 2026"
 PRICES_CHECKED = "16 October 2026"
 
 # Benchmark run ID -> (provider, model ID, voice, key for chart colours).

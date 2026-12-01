@@ -9,7 +9,7 @@
 ![A/B: Soniox beat Sarvam 91%](https://img.shields.io/badge/A%2FB-Soniox%20over%20Sarvam%2091%25-008300)
 ![Cheapest run: Soniox $0.14](https://img.shields.io/badge/cheapest%20run-Soniox%20%240.14-008300)
 ![Fastest first audio: Sarvam 37 ms](https://img.shields.io/badge/fastest%20first%20audio-Sarvam%2037%20ms-008300)
-![Tested: October 2026](https://img.shields.io/badge/tested-Oct%202026-eda100)
+![Tested: October–November 2026](https://img.shields.io/badge/tested-Oct%E2%80%93Nov%202026-eda100)
 [![License: MIT](https://img.shields.io/badge/license-MIT-e87ba4)](LICENSE)
 [![Research by Riverborn Limited](https://img.shields.io/badge/research%20by-Riverborn%20Limited-0b0b0b)](https://riverborn.com)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728389.svg)](https://doi.org/10.5281/zenodo.24728389)
@@ -21,7 +21,7 @@ speed.**
 
 Models tested: ElevenLabs v4, Gemini 3.8 Flash TTS, Soniox TTS RT v2, Sarvam
 Bulbul v3, Cartesia Sonic 3.6, Azure Neural and OpenAI gpt-4o-mini-tts.
-Tested in **October 2026**.
+Tested in **October–November 2026**.
 
 > [!NOTE]
 > **Research by [Riverborn Limited](https://riverborn.com)**, an AI solutions
@@ -149,7 +149,7 @@ complete audio. It includes network time.
 |---|---|---|---|---|---|---|---|
 | Cartesia | `sonic-3.6` | **0.45 s** | 94 s | 14,686 | **0.135** | 0.124 | 0.213 |
 | Azure | Neural | 0.52 s | 109 s | 9,458 | 0.145 | 0.147 | 0.215 |
-| Sarvam | `bulbul:v3` | 0.87 s | 185 s | 9,458 | 0.275 | 0.272 | 0.339 |
+| Sarvam | `bulbul:v3` | 0.88 s | 185 s | 9,458 | 0.275 | 0.272 | 0.339 |
 | OpenAI | `gpt-4o-mini-tts` | 1.30 s | 274 s | 9,458 | 0.293 | 0.265 | 0.496 |
 | ElevenLabs | `eleven_v4` | 1.43 s | 302 s | 11,542 | 0.353 | 0.348 | 0.445 |
 | Gemini | `gemini-3.8-flash-tts` | 2.08 s | 439 s | 11,647 | 0.476 | 0.457 | 0.659 |
