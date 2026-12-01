@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangla TTS Leaderboard</title>
+<meta name="description" content="Open leaderboard of 7 hosted Bangla text-to-speech APIs: listener naturalness ratings, A/B tests, intelligibility, speed, streaming latency and cost on 211 sentences. Research by Riverborn Limited.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600;700&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f7f4;
+  --surface: #ffffff;
+  --surface-2: #f2f5f0;
+  --border: #dfe5dc;
+  --grid: #ebefe8;
+  --text: #0d2b22;
+  --text-2: #3d4f4a;
+  --text-3: #546565;
+  --accent: #265c48;
+  --accent-soft: #ebf5f1;
+  --bar: #265c48;
+  --whisker: #0d2b22;
+  --gold: #5d7a0f;
+  --lime: #d4f53c;
+  --lime-line: #b8d830;
+  --on-lime: #0d2b22;
+  --seq: #ebf5f1,#cce8df,#9fcebe,#6aa98c,#33755a,#265c48,#1a4435,#0d2b22;
+  --seq-ink-flip: 4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #07110e;
+    --surface: #0d1a16;
+    --surface-2: #13241e;
+    --border: #1f3a30;
+    --grid: #182c25;
+    --text: #f0f5ef;
+    --text-2: #b9c7c0;
+    --text-3: #8a9d95;
+    --accent: #d4f53c;
+    --accent-soft: #1a2e14;
+    --bar: #d4f53c;
+    --whisker: #f1fbb9;
+    --gold: #d4f53c;
+    --lime: #d4f53c;
+    --lime-line: #d4f53c;
+    --on-lime: #0d2b22;
+    --seq: #13221d,#1a4435,#265c48,#33755a,#6aa98c,#9fcebe,#cce8df,#ebf5f1;
+    --seq-ink-flip: 4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07110e;
+  --surface: #0d1a16;
+  --surface-2: #13241e;
+  --border: #1f3a30;
+  --grid: #182c25;
+  --text: #f0f5ef;
+  --text-2: #b9c7c0;
+  --text-3: #8a9d95;
+  --accent: #d4f53c;
+  --accent-soft: #1a2e14;
+  --bar: #d4f53c;
+  --whisker: #f1fbb9;
+  --gold: #d4f53c;
+  --lime: #d4f53c;
+  --lime-line: #d4f53c;
+  --on-lime: #0d2b22;
+  --seq: #13221d,#1a4435,#265c48,#33755a,#6aa98c,#9fcebe,#cce8df,#ebf5f1;
+  --seq-ink-flip: 4;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono, code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+
+header .eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+header h1 { font-family: "Besley", Georgia, serif; font-size: clamp(30px, 5.5vw, 46px); line-height: 1.1; margin: 8px 0 12px; font-weight: 600; letter-spacing: -.01em; }
+header p.lede { color: var(--text-2); max-width: 760px; margin: 0; font-size: 17px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.links a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500;
+}
+.links a:hover { border-color: var(--accent); text-decoration: none; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.stat .label { color: var(--text-3); font-size: 13px; }
+.stat .value { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.stat .sub { color: var(--text-2); font-size: 13px; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+section { margin-top: 40px; }
+section h2 { font-family: "Besley", Georgia, serif; font-size: 25px; font-weight: 600; margin: 0 0 4px; }
+section .hint { color: var(--text-2); margin: 0 0 16px; font-size: 14px; }
+
+.tabs { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 16px; }
+.tabs button {
+  font: inherit; font-weight: 600; font-size: 14px; color: var(--text-2);
+  background: transparent; border: 0; border-radius: 8px; padding: 7px 16px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08), inset 0 -2px 0 var(--lime-line); }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table.board { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; }
+table.board th, table.board td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+table.board tbody tr:last-child td { border-bottom: 0; }
+table.board th { color: var(--text-3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+table.board th.sortable { cursor: pointer; user-select: none; }
+table.board th.sortable:hover { color: var(--text); }
+table.board th .arrow { opacity: .8; margin-left: 4px; }
+table.board td.num, table.board th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.board tbody tr:hover { background: var(--surface-2); }
+.rank { font-weight: 700; color: var(--text-2); width: 28px; }
+.rank.top { color: var(--gold); }
+.prov { font-weight: 600; }
+.model { color: var(--text-2); white-space: normal !important; min-width: 190px; max-width: 280px; }
+.model .tag { white-space: nowrap; }
+.cer-cell { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.cer-cell strong { min-width: 48px; text-align: right; }
+.ci { color: var(--text-3); font-size: 12px; min-width: 74px; }
+.bar { width: 120px; height: 14px; position: relative; flex: none; }
+.bar svg { display: block; }
+.tag { display: inline-block; font-size: 11px; color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.chart-card { padding: 16px; }
+.chart-card h3 { margin: 0 0 2px; font-size: 16px; }
+.chart-card p { margin: 0 0 8px; color: var(--text-2); font-size: 13px; }
+#scatter svg { width: 100%; height: auto; display: block; overflow: visible; }
+.axis text, .lbl { fill: var(--text-2); font: 12px "Geist", system-ui, sans-serif; }
+.axis-title { fill: var(--text-3); font: 12px "Geist", system-ui, sans-serif; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.baseline { stroke: var(--border); stroke-width: 1; }
+.pt { fill: var(--bar); stroke: var(--surface); stroke-width: 2; }
+.pt-hit { fill: transparent; cursor: pointer; }
+.pt-label { fill: var(--text); font: 600 12px "Geist", system-ui, sans-serif; }
+
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 10; opacity: 0; transition: opacity .1s;
+  background: var(--text); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; max-width: 260px;
+}
+.tooltip b { font-weight: 600; }
+
+table.heat { table-layout: fixed; border-collapse: separate; border-spacing: 2px; font-size: 13px; min-width: 820px; width: 100%; }
+table.heat th { font-weight: 600; color: var(--text-2); padding: 6px 8px; text-align: center; font-size: 12px; line-height: 1.25; }
+table.heat th.row { width: 150px; text-align: left; color: var(--text); white-space: nowrap; }
+table.heat td { text-align: center; padding: 8px 4px; border-radius: 4px; font-variant-numeric: tabular-nums; cursor: default; }
+table.heat td.best { font-weight: 700; outline: 2px solid var(--gold); outline-offset: -2px; }
+.legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text-2); font-size: 12px; margin-top: 12px; }
+.legend .sw { display: inline-flex; }
+.legend .sw span { width: 28px; height: 10px; display: inline-block; }
+.legend .sw span:first-child { border-radius: 3px 0 0 3px; }
+.legend .sw span:last-child { border-radius: 0 3px 3px 0; }
+.legend .best-key { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--gold); border-radius: 3px; vertical-align: -3px; margin-right: 4px; }
+
+.notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.note { padding: 16px; }
+.note h3 { margin: 0 0 6px; font-size: 15px; }
+.note p, .note li { color: var(--text-2); font-size: 14px; margin: 0; }
+.note ul { margin: 0; padding-left: 18px; }
+.note li + li { margin-top: 4px; }
+@media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+
+pre.cite {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; overflow-x: auto; font-size: 12.5px; margin: 0; color: var(--text);
+}
+.copy { font: inherit; font-size: 13px; font-weight: 600; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+.byline { color: var(--text-3); font-size: 13px; margin-top: 14px; }
+.answer { margin-top: 24px; padding: 18px 20px; border-left: 5px solid var(--lime-line); }
+.answer h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin: 0 0 10px; }
+.answer ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; }
+.answer li { font-size: 15px; color: var(--text-2); }
+.answer li b { color: var(--text); display: block; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+@media (max-width: 760px) { .answer ul { grid-template-columns: 1fr; } }
+.findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.finding { padding: 16px; }
+.finding .num { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--text-3); }
+.finding h3 { margin: 4px 0 6px; font-size: 16px; }
+.finding p { margin: 0; color: var(--text-2); font-size: 14px; }
+@media (max-width: 900px) { .findings { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .findings { grid-template-columns: 1fr; } }
+.lat { padding: 16px; }
+.lat-row { display: grid; grid-template-columns: 150px 1fr 150px; align-items: center; gap: 12px; padding: 6px 0; }
+.lat-row .name { font-weight: 600; font-size: 14px; }
+.lat-row .val { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-2); text-align: right; white-space: nowrap; }
+.lat-row .val b { color: var(--text); }
+.lat-track { position: relative; height: 16px; }
+.lat-axis { display: grid; grid-template-columns: 150px 1fr 150px; gap: 12px; color: var(--text-3); font-size: 12px; margin-top: 6px; }
+.lat-axis .ticks { position: relative; height: 14px; }
+.lat-axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+@media (max-width: 640px) {
+  .lat-row { grid-template-columns: 1fr auto; grid-template-areas: "name val" "track track"; gap: 2px 8px; padding: 6px 0; }
+  .lat-row .name { grid-area: name; font-size: 13px; }
+  .lat-row .val { grid-area: val; font-size: 12px; }
+  .lat-row .lat-track { grid-area: track; }
+  .lat-axis { grid-template-columns: 1fr; }
+  .lat-axis > span { display: none; }
+  .lat-axis .ticks span:nth-child(2), .lat-axis .ticks span:nth-child(4) { display: none; }
+  .lat-axis .ticks span:first-child { transform: none; }
+  .lat-axis .ticks span:last-child { transform: translateX(-100%); }
+}
+.lat-desc { color: var(--text-2); font-size: 14px; margin: 0 0 12px; }
+.h2h { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+.h2h th, .h2h td { padding: 10px 12px; border-bottom: 1px solid var(--grid); text-align: left; }
+.h2h tbody tr:last-child td { border-bottom: 0; }
+.h2h th { color: var(--text-3); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.h2h td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+.verdict .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+.verdict.tie { color: var(--text-2); font-weight: 500; }
+.verdict.tie .dot { background: transparent; border: 1.5px solid var(--text-3); }
+details.acc { border-bottom: 1px solid var(--border); }
+details.acc:last-child { border-bottom: 0; }
+details.acc summary { cursor: pointer; list-style: none; padding: 14px 18px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+details.acc summary::-webkit-details-marker { display: none; }
+details.acc summary::after { content: "+"; color: var(--text-3); font-weight: 400; font-size: 18px; line-height: 1; }
+details.acc[open] summary::after { content: "–"; }
+details.acc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+details.acc .body { padding: 0 18px 16px; color: var(--text-2); font-size: 14px; }
+details.acc .body p { margin: 0 0 8px; }
+details.acc .body ul { margin: 0 0 8px; padding-left: 18px; }
+details.acc .body li + li { margin-top: 4px; }
+table.mini { border-collapse: collapse; font-size: 13px; width: 100%; margin: 6px 0 8px; }
+table.mini th, table.mini td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
+table.mini th { color: var(--text-3); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+table.mini td.num, table.mini th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.mini tr.total td { font-weight: 700; color: var(--text); }
+.cta { margin-top: 40px; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.cta p { margin: 0; color: var(--text-2); }
+.cta p b { color: var(--text); }
+.cta a.btn { padding: 9px 18px; border-radius: 999px; background: var(--lime); color: var(--on-lime); font-weight: 600; font-size: 14px; }
+.cta a.btn:hover { text-decoration: none; opacity: .9; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* TTS additions: provider dots, tier-coloured bars */
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; flex: none; }
+.tbar { display: block; width: 140px; height: 10px; border-radius: 999px; background: var(--grid); position: relative; overflow: hidden; flex: none; }
+.tbar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.val-cell { display: flex; align-items: center; gap: 12px; justify-content: flex-end; }
+.val-cell strong { min-width: 58px; text-align: right; }
+.val-cell .best { color: #16a34a; }
+.tiers { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-2); font-size: 12px; margin: 10px 2px 0; }
+.tiers span { display: inline-flex; align-items: center; gap: 5px; }
+.tiers i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tabs { flex-wrap: wrap; }
+.ab-split { display: flex; width: 220px; height: 12px; border-radius: 999px; overflow: hidden; background: var(--grid); flex: none; }
+.ab-split span { height: 100%; }
+.stars { display: flex; width: 160px; height: 10px; border-radius: 999px; overflow: hidden; flex: none; }
+.stars span { height: 100%; }
+.star-key { display: flex; flex-wrap: wrap; gap: 12px; color: var(--text-2); font-size: 12px; margin: 10px 2px 0; }
+.star-key i { width: 12px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: -1px; }
+@media (max-width: 640px) {
+  .tabs button { padding: 6px 10px; font-size: 13px; }
+  table.board { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Open benchmark · Version 1.0</div>
+  <h1>Bangla Text-to-Speech Leaderboard</h1>
+  <p class="lede">Which text-to-speech API speaks Bangla best? We sent the same <b>211 Bangla sentences</b>, from plain text to numbers, dates, currency and code-mixed English, to <b>7 hosted APIs</b>. Native listeners rated every clip, and we measured intelligibility, speed, streaming latency and cost.</p>
+  <div class="links">
+    <a href="https://riverborn.com/research/bangla-text-to-speech-benchmark" target="_blank" rel="noopener">📈 Full interactive report</a>
+    <a href="https://huggingface.co/datasets/riverborn/bangla-tts-benchmark-results" target="_blank" rel="noopener">📊 Results dataset</a>
+    <a href="https://github.com/riverbornai/bangla-text-to-speech-benchmark" target="_blank" rel="noopener">💻 Code and method</a>
+    <a href="https://riverborn.com" target="_blank" rel="noopener">🏢 Riverborn</a>
+  </div>
+  <div class="byline">By Nasim Uddin and Md Saiful Azad, Riverborn Limited · Tested October 2026 · v1.0</div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="card answer">
+  <h2>The short answer</h2>
+  <ul id="short-answer"></ul>
+</div>
+
+<section>
+  <h2>Key findings</h2>
+  <p class="hint">Naturalness is the average listener rating from 1 to 5 stars. Character error rate (CER) is the share of characters that a speech recognizer gets wrong when it transcribes the clip.</p>
+  <div class="findings">
+    <div class="card finding"><div class="num">01</div><h3>ElevenLabs sounds the most natural</h3><p>4.71 of 5. Listeners gave 81% of its clips the full 5 stars, and it beat Gemini in 68% of side-by-side comparisons.</p></div>
+    <div class="card finding"><div class="num">02</div><h3>Gemini and Soniox give the best balance</h3><p>Both sound natural to most listeners and cost the least: $0.24 and $0.14 for the full run. Soniox beat Sarvam in 91% of comparisons.</p></div>
+    <div class="card finding"><div class="num">03</div><h3>Sarvam, Cartesia and Soniox start fastest</h3><p>Median time to first audio of 37 ms, 123 ms and 158 ms in streaming. All three stay at or under 220 ms at p95.</p></div>
+    <div class="card finding"><div class="num">04</div><h3>Fastest is not most natural</h3><p>Cartesia and Azure return complete audio quickest, in batch and streaming, but listeners rated them among the least natural.</p></div>
+    <div class="card finding"><div class="num">05</div><h3>Hard text separates the models</h3><p>On dates and times, ElevenLabs averaged 4.80 and OpenAI 1.60. On plain everyday sentences the gap is much smaller.</p></div>
+    <div class="card finding"><div class="num">06</div><h3>Gemini and ElevenLabs are clearest</h3><p>About 3.4% CER. OpenAI and Azure are the hardest to understand, at 5.4% and 5.9%.</p></div>
+  </div>
+</section>
+
+<section id="board-section">
+  <h2>Leaderboard</h2>
+  <p class="hint" id="board-hint"></p>
+  <div class="tabs" role="tablist" aria-label="Metric">
+    <button role="tab" aria-selected="true" data-tab="naturalness">Naturalness</button>
+    <button role="tab" aria-selected="false" data-tab="ab">A/B</button>
+    <button role="tab" aria-selected="false" data-tab="cer">Intelligibility (CER)</button>
+    <button role="tab" aria-selected="false" data-tab="speed">Speed</button>
+    <button role="tab" aria-selected="false" data-tab="streaming">Streaming latency</button>
+    <button role="tab" aria-selected="false" data-tab="cost">Cost</button>
+  </div>
+  <div class="card scroll"><table class="board" id="board"></table></div>
+  <div id="board-key"></div>
+  <p class="hint" id="board-note" style="margin-top:10px"></p>
+</section>
+
+<section>
+  <h2>Results by domain</h2>
+  <p class="hint">Each of the 12 domains has 6 to 28 sentences, so per-domain numbers are noisy. Treat naturalness gaps under about 0.3 within a domain as ties.</p>
+  <div class="tabs" role="tablist" aria-label="Domain metric">
+    <button role="tab" aria-selected="true" data-heat="nat">Naturalness</button>
+    <button role="tab" aria-selected="false" data-heat="cer">CER</button>
+  </div>
+  <div class="card scroll" style="padding:10px"><table class="heat" id="heat"></table></div>
+  <div class="legend" id="heat-legend"></div>
+</section>
+
+<section>
+  <h2>Method</h2>
+  <p class="hint">The full details are in the <a href="https://github.com/riverbornai/bangla-text-to-speech-benchmark#methodology" target="_blank" rel="noopener">GitHub README</a>.</p>
+  <div class="card">
+    <details class="acc" open>
+      <summary>Test set: 211 original Bangla sentences</summary>
+      <div class="body">
+        <p>211 original sentences across 12 domains, written to cover the text that trips up TTS models. They carry 43 emotive tags such as <code>[warm]</code>, <code>[laugh]</code> or <code>[short_pause]</code>. The names, phone numbers, order IDs and URLs in them are fictional. The sentences are in the <a href="https://github.com/riverbornai/bangla-text-to-speech-benchmark/tree/main/data-annotation" target="_blank" rel="noopener">GitHub repository</a>.</p>
+        <div class="scroll"><table class="mini" id="domain-table"></table></div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Scoring: listeners, A/B and intelligibility</summary>
+      <div class="body">
+        <ul>
+          <li><b>Naturalness:</b> all 7 models per sentence, rated 1 to 5 stars by 9 native Bangla raters without the model name (211 ratings per model).</li>
+          <li><b>A/B:</b> two pairings of models with close naturalness scores, 211 sentences each: Gemini vs ElevenLabs (3 raters) and Soniox vs Sarvam (1 rater).</li>
+          <li><b>Intelligibility:</b> every clip transcribed by Sarvam Saaras v4 and scored against the closest acceptable reading. CER is corpus-level.</li>
+          <li><b>Confidence intervals:</b> Wilson score intervals. For the 1 to 5 rating, the mean is rescaled to 0 to 1, the interval is computed with n = 211, and both ends are converted back to stars.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Batch and streaming setup</summary>
+      <div class="body">
+        <ul>
+          <li><b>Batch:</b> one request per sentence, with the provider's default speed, pitch and style. Time is the wall-clock request time, from sending the text to receiving the complete audio.</li>
+          <li><b>Streaming:</b> 100 sentences per model. The audio comes back in chunks while it is still being generated. Time to first audio and time to the last chunk are recorded for each sentence.</li>
+          <li><b>Client:</b> a Google Cloud Run job. Requests went to each provider's standard public endpoint, answered from India, Europe or the United States.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Models, voices and language settings</summary>
+      <div class="body">
+        <div class="scroll"><table class="mini">
+          <thead><tr><th>Provider</th><th>Model</th><th>Voice</th><th>Language</th><th>Emotive tags</th></tr></thead>
+          <tbody>
+            <tr><td>ElevenLabs</td><td><code>eleven_v4</code></td><td><code>george</code></td><td><code>bn</code></td><td>yes</td></tr>
+            <tr><td>Google Gemini</td><td><code>gemini-3.8-flash-tts</code></td><td><code>Kore</code></td><td><code>bn-BD</code></td><td>yes</td></tr>
+            <tr><td>Soniox</td><td><code>tts-rt-v2</code></td><td><code>Adrian</code></td><td><code>bn</code></td><td>yes</td></tr>
+            <tr><td>Sarvam AI</td><td><code>bulbul:v3</code></td><td><code>shubh</code></td><td><code>bn-IN</code></td><td>no</td></tr>
+            <tr><td>Cartesia</td><td><code>sonic-3.6</code></td><td>voice ID <code>ef191366…</code></td><td><code>bn</code></td><td>yes</td></tr>
+            <tr><td>Azure</td><td>Neural</td><td><code>bn-BD-NabanitaNeural</code></td><td><code>bn-BD</code></td><td>no</td></tr>
+            <tr><td>OpenAI</td><td><code>gpt-4o-mini-tts</code></td><td><code>alloy</code></td><td>none</td><td>no</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Pricing</summary>
+      <div class="body">
+        <p id="price-note"></p>
+        <ul>
+          <li><b>Gemini's</b> price doubles on 1 January 2027, to $1 per 1M text tokens and $18 per 1M audio tokens.</li>
+          <li><b>Sarvam</b> prices in rupees. The dollar figure uses about ₹96 per US dollar.</li>
+          <li><b>Cartesia</b> bills credits, where 1 credit is 1 character. The range runs from the Scale plan's included rate to the Pro plan's overage rate.</li>
+          <li><b>OpenAI</b> bills audio in tokens but does not publish how many tokens a minute of audio uses, so its run cost is not given.</li>
+          <li><b>Azure's</b> pricing page loads its prices with JavaScript, and the amount could not be read.</li>
+          <li>Free credits, volume discounts and promotions are not included.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Limitations</summary>
+      <div class="body">
+        <ul>
+          <li id="tested-note"></li>
+          <li>One rater per naturalness sentence, out of 9 raters. A strict or lenient rater shifts every model in that sentence together, so rankings are fair but absolute averages depend on who rated.</li>
+          <li>One voice per model. A different voice from the same provider may score differently.</li>
+          <li>Gemini, ElevenLabs, Soniox and Cartesia received emotive tags. Sarvam, Azure and OpenAI got plain text.</li>
+          <li>Sarvam supports Indian Bengali (<code>bn-IN</code>) only, and OpenAI does not officially list Bengali. Some raters may have marked down an accent rather than an error.</li>
+          <li>Latency includes the network distance to each provider's servers, which has a different effect on each provider.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="acc">
+      <summary>Conflict of interest</summary>
+      <div class="body">
+        <p>Riverborn Limited funded and ran this benchmark, and paid for all API usage. We build AI and voice products. We have no commercial relationship with any provider that we tested: we are not a partner, reseller or investor of any of them. No provider sponsored or reviewed this benchmark before publication.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <h2>FAQ</h2>
+  <div class="card">
+    <details class="acc">
+      <summary>What is the best text-to-speech API for Bangla?</summary>
+      <div class="body"><p>In our October 2026 test, listeners rated ElevenLabs (<code>eleven_v4</code>) the most natural at 4.71 of 5. Google Gemini (<code>gemini-3.8-flash-tts</code>) was a close second at 4.51 and costs about a quarter as much. ElevenLabs beat Gemini in 68.2% of A/B comparisons.</p></div>
+    </details>
+    <details class="acc">
+      <summary>Which Bangla TTS API is best for voice agents?</summary>
+      <div class="body"><p>For a voice agent, the time to first audio matters most. Sarvam AI (37 ms median), Cartesia (123 ms) and Soniox (158 ms) start speaking fastest in streaming. Of these, Soniox was rated the most natural (3.91 of 5). ElevenLabs is the most natural but the slowest to start (658 ms median).</p></div>
+    </details>
+    <details class="acc">
+      <summary>What is the cheapest Bangla TTS API?</summary>
+      <div class="body"><p>Soniox cost the least for the full 211-sentence run, $0.14, followed by Gemini at $0.24. We read the prices on 16 October 2026. OpenAI's and Azure's run costs could not be confirmed from their pricing pages.</p></div>
+    </details>
+    <details class="acc">
+      <summary>Can I listen to the clips?</summary>
+      <div class="body"><p>The clips are not published here, because reusing them is subject to each provider's terms. The full interactive report on riverborn.com has audio samples. You can also synthesize the sentences yourself with the code in the GitHub repository.</p></div>
+    </details>
+    <details class="acc">
+      <summary>Can I reproduce the results?</summary>
+      <div class="body"><p>Yes. The <a href="https://github.com/riverbornai/bangla-text-to-speech-benchmark" target="_blank" rel="noopener">repository</a> has the 211 sentences, the provider code and the scoring scripts under the MIT license. Every star rating and A/B choice, with anonymised rater IDs, is in the <a href="https://huggingface.co/datasets/riverborn/bangla-tts-benchmark-results" target="_blank" rel="noopener">results dataset</a>, so you can recompute the scores with no API keys.</p></div>
+    </details>
+  </div>
+</section>
+
+<div class="card cta">
+  <p><b>Want to hear the voices?</b> The full report has audio samples, a decision helper and head-to-head comparisons.</p>
+  <a class="btn" href="https://riverborn.com/research/bangla-text-to-speech-benchmark" target="_blank" rel="noopener">Open the full report</a>
+</div>
+
+<section>
+  <h2>Cite</h2>
+  <p class="hint">If you use these results, cite the benchmark. DOI (all versions): <a href="https://doi.org/10.5281/zenodo.24728389" target="_blank" rel="noopener">10.5281/zenodo.24728389</a>.</p>
+  <pre class="cite" id="bibtex">@software{riverborn2026banglatts,
+  title     = {Bangla Text-to-Speech Benchmark: Hosted Bengali TTS APIs Rated for Naturalness, Intelligibility, Latency and Cost},
+  author    = {{Riverborn Limited}},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24728389},
+  url       = {https://doi.org/10.5281/zenodo.24728389},
+  note      = {https://github.com/riverbornai/bangla-text-to-speech-benchmark}
+}</pre>
+  <p style="margin-top:10px"><button class="copy" id="copy-bib">Copy BibTeX</button></p>
+</section>
+
+<footer>
+  <span><a href="https://riverborn.com/research/bangla-text-to-speech-benchmark" target="_blank" rel="noopener">Full report</a> · Research by <a href="https://riverborn.com" target="_blank" rel="noopener">Riverborn Limited</a>, Dhaka, Bangladesh · <a href="mailto:hello@riverborn.com">hello@riverborn.com</a></span>
+  <span>Data and code: MIT</span>
+</footer>
+</div>
+
+<div class="tooltip" id="tip" role="tooltip"></div>
+
+<script>
+const DATA = __BENCHMARK_DATA__;
+
+/* Colours from the riverborn.com research charts. */
+const TIER = { best: "#16a34a", good: "#2a78d6", ok: "#f59e0b", weak: "#c85134", none: "#9aa8a2" };
+const DOT = { elevenlabs: "#16a34a", gemini: "#2a78d6", soniox: "#6366f1", sarvam: "#eb6834", cartesia: "#0891b2", azure: "#d97706", openai: "#9333ea" };
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* Round like the README tables: an exact tie goes to the even digit, otherwise normal rounding. */
+function rnd(v, d) {
+  const x = v * Math.pow(10, d);
+  const tie = !Number.isInteger(x) && Number.isInteger(x * 2);
+  if (!tie) return v.toFixed(d);
+  const lo = Math.floor(x);
+  return ((lo % 2 === 0 ? lo : lo + 1) / Math.pow(10, d)).toFixed(d);
+}
+const dot = id => `<span class="dot" style="background:${DOT[DATA.keys[id]]}"></span>`;
+const usd = v => (v == null ? null : "$" + rnd(v, 2));
+
+/* ---------- Tooltip ---------- */
+const tip = document.getElementById("tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html;
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y + 14;
+  if (left + w > window.innerWidth - 8) left = x - w - 14;
+  if (top + h > window.innerHeight - 8) top = y - h - 14;
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = Math.max(8, top) + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+
+/* ---------- Stat tiles and short answer ---------- */
+function renderStats() {
+  const n = DATA.naturalness[0];
+  const ttfb = [...DATA.streaming].sort((a, b) => a.ttfb_p50_ms - b.ttfb_p50_ms)[0];
+  const tiles = [
+    ["Most natural", rnd(n.mean_rating, 2) + " / 5", `${n.provider} · ${n.model_id}`],
+    ["Fastest first audio", rnd(ttfb.ttfb_p50_ms, 0) + " ms", `${ttfb.provider} · median, streaming`],
+    ["Test set", DATA.sentences, `sentences across ${Object.keys(DATA.domains).length} domains`],
+    ["Models", DATA.naturalness.length, `tested ${DATA.tested}`],
+  ];
+  document.getElementById("stats").innerHTML = tiles.map(([l, v, s]) =>
+    `<div class="stat"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${esc(s)}</div></div>`
+  ).join("");
+}
+function renderShortAnswer() {
+  const n = DATA.naturalness, ab = DATA.ab[0];
+  const cheap = [...DATA.cost].filter(r => r.cost_usd_low != null).sort((a, b) => a.cost_usd_low - b.cost_usd_low)[0];
+  const ttfb = [...DATA.streaming].sort((a, b) => a.ttfb_p50_ms - b.ttfb_p50_ms)[0];
+  const cer = DATA.intelligibility[0];
+  const items = [
+    ["Most natural", `${n[0].provider} (<code>${esc(n[0].model_id)}</code>) at ${rnd(n[0].mean_rating, 2)} of 5. It beat ${esc(ab.loser_provider)} in ${rnd(ab.winner_share_pct, 1)}% of A/B comparisons`],
+    ["Cheapest run", `${cheap.provider} (<code>${esc(cheap.model_id)}</code>) at ${usd(cheap.cost_usd_low)} for all ${DATA.sentences} sentences, rated ${rnd(DATA.naturalness.find(n => n.run_id === cheap.run_id).mean_rating, 2)} of 5`],
+    ["Fastest to start speaking", `${ttfb.provider} (<code>${esc(ttfb.model_id)}</code>): first audio in ${rnd(ttfb.ttfb_p50_ms, 0)} ms (median, streaming)`],
+    ["Easiest to understand", `${cer.provider} (<code>${esc(cer.model_id)}</code>) at ${rnd(cer.cer_pct, 1)}% CER`],
+  ];
+  document.getElementById("short-answer").innerHTML = items.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("");
+}
+
+/* ---------- Leaderboard tabs ---------- */
+function bar(value, max, color) {
+  const w = Math.max(Math.min(value / max, 1), 0.04) * 100;
+  return `<span class="tbar"><span style="width:${w}%;background:${color}"></span></span>`;
+}
+function valCell(text, b, isBest) {
+  return `<div class="val-cell"><strong class="${isBest ? "best" : ""}">${text}</strong>${b}</div>`;
+}
+const tierKey = labels => `<div class="tiers">${labels.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>`;
+const STD_KEY = tierKey([[TIER.best, "Best"], [TIER.good, "Good"], [TIER.ok, "OK"], [TIER.weak, "Weak"]]);
+
+const TABS = {
+  naturalness: {
+    hint: "Average listener rating from 1 to 5 stars. Higher is better. Brackets show the 95% Wilson confidence interval.",
+    note: "Each model has 211 ratings, one per sentence, from 9 native Bangla raters who did not know which model made the clip.",
+    render() {
+      const rows = DATA.naturalness, best = rows[0].mean_rating;
+      const tone = v => (v === best ? TIER.best : v >= 3.75 ? TIER.good : v >= 3 ? TIER.ok : TIER.weak);
+      const STAR = ["#16a34a", "#2a78d6", "#f59e0b", "#c85134"];
+      const head = `<thead><tr><th>#</th><th>Provider</th><th>Model</th><th class="num">Rating [95% CI]</th><th class="num">5 / 4 / 3 / 1–2 stars</th></tr></thead>`;
+      const body = rows.map(r => `<tr>
+        <td class="rank ${r.rank <= 3 ? "top" : ""}">${r.rank}</td>
+        <td class="prov">${dot(r.run_id)}${esc(r.provider)}</td>
+        <td class="model"><code>${esc(r.model_id)}</code></td>
+        <td class="num">${valCell(`${rnd(r.mean_rating, 2)} <span class="ci">[${rnd(r.ci95_low, 2)}–${rnd(r.ci95_high, 2)}]</span>`, bar(r.mean_rating, 5, tone(r.mean_rating)), r.mean_rating === best)}</td>
+        <td class="num"><div class="val-cell"><span class="ci">${rnd(r.pct_5_stars, 1)} / ${rnd(r.pct_4_stars, 1)} / ${rnd(r.pct_3_stars, 1)} / ${rnd(r.pct_1_2_stars, 1)}%</span>
+          <span class="stars">${[r.pct_5_stars, r.pct_4_stars, r.pct_3_stars, r.pct_1_2_stars].map((p, i) => `<span style="width:${p}%;background:${STAR[i]}"></span>`).join("")}</span></div></td>
+      </tr>`).join("");
+      return [head + `<tbody>${body}</tbody>`,
+        STD_KEY + `<div class="star-key">${["5 stars", "4 stars", "3 stars", "1 or 2 stars"].map((l, i) => `<span><i style="background:${STAR[i]}"></i>${l}</span>`).join("")}</div>`];
+    },
+  },
+  ab: {
+    hint: "Two A/B tests, each between two models with close naturalness scores. Listeners heard the same sentence from both and picked the better one.",
+    note: "Brackets show the 95% Wilson confidence interval. In both pairings the winner's lead is far outside what a coin flip would give.",
+    render() {
+      const head = `<thead><tr><th>Pairing</th><th>Winner</th><th class="num">Winner's share [95% CI]</th><th class="num">Comparisons</th></tr></thead>`;
+      const body = DATA.ab.map(r => `<tr>
+        <td>${dot(r.winner_run_id)}${esc(r.winner_provider)} vs ${dot(r.loser_run_id)}${esc(r.loser_provider)}</td>
+        <td class="prov">${esc(r.winner_provider)} <span class="model"><code>${esc(r.winner_model_id)}</code></span></td>
+        <td class="num"><div class="val-cell"><strong class="best">${rnd(r.winner_share_pct, 1)}%</strong><span class="ci">[${rnd(r.ci95_low_pct, 1)}–${rnd(r.ci95_high_pct, 1)}]</span>
+          <span class="ab-split"><span style="width:${r.winner_share_pct}%;background:${TIER.best}"></span></span></div></td>
+        <td class="num">${r.winner_wins} of ${r.comparisons}</td>
+      </tr>`).join("");
+      return [head + `<tbody>${body}</tbody>`, tierKey([[TIER.best, "Winner's share of comparisons"]])];
+    },
+  },
+  cer: {
+    hint: "Character error rate of a speech recognizer (Sarvam Saaras v4) on each clip, against the closest acceptable reading. Lower is better.",
+    note: "The top five are within about one percentage point of each other, so treat those gaps as close to a tie. Soniox was scored on 209 clips (2 were skipped in its batch run).",
+    render() {
+      const rows = DATA.intelligibility, best = rows[0].cer_pct;
+      const max = Math.max(...rows.map(r => r.cer_pct));
+      const tone = v => (v === best ? TIER.best : v <= 8 ? TIER.good : TIER.ok);
+      const head = `<thead><tr><th>#</th><th>Provider</th><th>Model</th><th class="num">CER</th><th class="num">WER</th><th class="num">Perfect clips</th></tr></thead>`;
+      const body = rows.map(r => `<tr>
+        <td class="rank ${r.rank <= 3 ? "top" : ""}">${r.rank}</td>
+        <td class="prov">${dot(r.run_id)}${esc(r.provider)}</td>
+        <td class="model"><code>${esc(r.model_id)}</code></td>
+        <td class="num">${valCell(rnd(r.cer_pct, 1) + "%", bar(r.cer_pct, max, tone(r.cer_pct)), r.cer_pct === best)}</td>
+        <td class="num">${rnd(r.wer_pct, 1)}%</td>
+        <td class="num">${rnd(r.perfect_pct, 0)}%</td>
+      </tr>`).join("");
+      return [head + `<tbody>${body}</tbody>`, tierKey([[TIER.best, "Best"], [TIER.good, "Good"]])];
+    },
+  },
+  speed: {
+    hint: "Mean batch request time per sentence, from sending the text to receiving the complete audio. Lower is better. It includes network time.",
+    note: "Measured on all 211 sentences from a Google Cloud Run job. Soniox completed 209 of them.",
+    render() {
+      const rows = DATA.speed, best = rows[0].mean_seconds_per_sentence;
+      const max = Math.max(...rows.map(r => r.mean_seconds_per_sentence));
+      const tone = v => (v === best ? TIER.best : v <= 1.2 ? TIER.good : TIER.ok);
+      const head = `<thead><tr><th>#</th><th>Provider</th><th>Model</th><th class="num">Mean time per sentence</th></tr></thead>`;
+      const body = rows.map(r => `<tr>
+        <td class="rank ${r.rank <= 3 ? "top" : ""}">${r.rank}</td>
+        <td class="prov">${dot(r.run_id)}${esc(r.provider)}</td>
+        <td class="model"><code>${esc(r.model_id)}</code></td>
+        <td class="num">${valCell(rnd(r.mean_seconds_per_sentence, 2) + " s", bar(r.mean_seconds_per_sentence, max, tone(r.mean_seconds_per_sentence)), r.mean_seconds_per_sentence === best)}</td>
+      </tr>`).join("");
+      return [head + `<tbody>${body}</tbody>`, tierKey([[TIER.best, "Best"], [TIER.good, "Good"], [TIER.ok, "OK"]])];
+    },
+  },
+  streaming: {
+    hint: "How fast each streaming API starts and finishes speaking, on 100 sentences per model. Values are median / 95th percentile. Lower is better.",
+    note: "Every figure includes the network round trip to the provider's servers. The Region column shows where each provider answered from. Your latency will be different.",
+    render() {
+      const rows = DATA.streaming, best = rows[0].ttfb_p50_ms;
+      const max = Math.max(...rows.map(r => r.ttfb_p50_ms));
+      const tone = v => (v === best ? TIER.best : v <= 300 ? TIER.good : v <= 580 ? TIER.ok : TIER.weak);
+      const head = `<thead><tr><th>Provider</th><th>Model</th><th class="num">Time to first audio</th><th class="num">Complete audio</th><th class="num">Real-time factor</th><th>Region</th></tr></thead>`;
+      const body = rows.map(r => `<tr>
+        <td class="prov">${dot(r.run_id)}${esc(r.provider)}</td>
+        <td class="model"><code>${esc(r.model_id)}</code></td>
+        <td class="num">${valCell(`${rnd(r.ttfb_p50_ms, 0)} <span class="ci">/ ${Number(rnd(r.ttfb_p95_ms, 0)).toLocaleString()} ms</span>`, bar(r.ttfb_p50_ms, max, tone(r.ttfb_p50_ms)), r.ttfb_p50_ms === best)}</td>
+        <td class="num">${rnd(r.total_p50_s, 2)} / ${rnd(r.total_p95_s, 2)} s</td>
+        <td class="num">${rnd(r.rtf_p50, 2)} / ${rnd(r.rtf_p95, 2)}</td>
+        <td>${esc(r.location)} <span class="tag">${esc(r.region)}</span></td>
+      </tr>`).join("");
+      return [head + `<tbody>${body}</tbody>`, STD_KEY];
+    },
+  },
+  cost: {
+    hint: "Each provider's published price applied to what the 211-sentence batch run used: characters sent, or minutes of audio produced. Lower is better.",
+    note: "",
+    render() {
+      const rows = [...DATA.cost].sort((a, b) => (a.cost_usd_low == null) - (b.cost_usd_low == null) || a.cost_usd_low - b.cost_usd_low);
+      const priced = rows.filter(r => r.cost_usd_low != null);
+      const best = priced[0].cost_usd_low, max = Math.max(...priced.map(r => r.cost_usd_high));
+      const head = `<thead><tr><th>Provider</th><th>Model</th><th class="num">Cost of the run</th><th class="num">Audio</th><th>Published price</th></tr></thead>`;
+      const body = rows.map(r => {
+        const has = r.cost_usd_low != null;
+        const text = !has ? "Not confirmed" : r.cost_usd_low === r.cost_usd_high ? usd(r.cost_usd_low) : `${usd(r.cost_usd_low)} to ${usd(r.cost_usd_high)}`;
+        const b = has ? bar(r.cost_usd_high, max, r.cost_usd_low === best ? TIER.best : TIER.good) : bar(0, 1, TIER.none);
+        return `<tr>
+          <td class="prov">${dot(r.run_id)}${esc(r.provider)}</td>
+          <td class="model"><code>${esc(r.model_id)}</code></td>
+          <td class="num">${valCell(text, b, has && r.cost_usd_low === best)}</td>
+          <td class="num">${rnd(r.audio_minutes, 1)} min</td>
+          <td class="model"><a href="${esc(r.price_source)}" target="_blank" rel="noopener">${esc(r.published_price)}</a></td>
+        </tr>`;
+      }).join("");
+      return [head + `<tbody>${body}</tbody>`, tierKey([[TIER.best, "Cheapest"], [TIER.good, "Priced"], [TIER.none, "Not confirmed"]])];
+    },
+  },
+};
+const state = { tab: "naturalness", heat: "nat" };
+function renderBoard() {
+  const t = TABS[state.tab];
+  const [table, key] = t.render();
+  document.getElementById("board").innerHTML = table;
+  document.getElementById("board-key").innerHTML = key;
+  document.getElementById("board-hint").textContent = t.hint;
+  document.getElementById("board-note").textContent =
+    state.tab === "cost" ? `Prices read on ${DATA.prices_checked}. A range covers different plans. Free credits and volume discounts are not included.` : t.note;
+}
+
+/* ---------- Domain heatmap ---------- */
+function seq() { return getComputedStyle(document.documentElement).getPropertyValue("--seq").split(",").map(s => s.trim()); }
+function inkFlip() { return parseInt(getComputedStyle(document.documentElement).getPropertyValue("--seq-ink-flip"), 10); }
+function isDark() {
+  const t = document.documentElement.dataset.theme;
+  return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+const HEAT = {
+  /* Higher rating = darker cell. */
+  nat: { field: "mean_rating", fmt: v => rnd(v, 2), bins: [2, 2.5, 3, 3.5, 4, 4.5, 4.8], labels: "under 2 to 4.8 or more", higher: true, name: "Average rating" },
+  /* Higher CER = darker cell. */
+  cer: { field: "cer_pct", fmt: v => rnd(v, 1) + "%", bins: [1, 2, 4, 6, 9, 12, 15], labels: "under 1% to 15% or more", higher: false, name: "CER" },
+};
+function renderHeat() {
+  const h = HEAT[state.heat];
+  const order = DATA.naturalness;
+  const ramp = seq(), flip = inkFlip();
+  const cells = {};
+  DATA.by_domain.forEach(d => { cells[d.domain_code + "|" + d.run_id] = d; });
+  const binOf = v => { let i = 0; while (i < h.bins.length && v >= h.bins[i]) i++; return i; };
+  const head = `<thead><tr><th class="row"></th>${order.map(r => `<th>${esc(r.provider)}</th>`).join("")}</tr></thead>`;
+  const body = Object.entries(DATA.domains).map(([code, label]) => {
+    const vals = order.map(r => cells[code + "|" + r.run_id]);
+    const nums = vals.map(c => c[h.field]);
+    const best = h.higher ? Math.max(...nums) : Math.min(...nums);
+    const n = vals[0].n_ratings;
+    return `<tr><th class="row">${esc(label)} <span style="color:var(--text-3);font-weight:400">(${n})</span></th>${nums.map((v, i) => {
+      const b = binOf(v);
+      const color = b >= flip ? (isDark() ? "#0b0b0b" : "#ffffff") : "var(--text)";
+      return `<td class="${v === best ? "best" : ""}" style="background:${ramp[b]};color:${color}" data-p="${esc(order[i].provider)}" data-d="${esc(label)}" data-v="${h.fmt(v)}">${h.fmt(v)}</td>`;
+    }).join("")}</tr>`;
+  }).join("");
+  const table = document.getElementById("heat");
+  table.innerHTML = head + `<tbody>${body}</tbody>`;
+  table.querySelectorAll("td[data-v]").forEach(td => {
+    const html = `<b>${td.dataset.p}</b><br>${td.dataset.d}: ${h.name} ${td.dataset.v}`;
+    td.addEventListener("mousemove", e => showTip(html, e.clientX, e.clientY));
+    td.addEventListener("mouseleave", hideTip);
+  });
+  document.getElementById("heat-legend").innerHTML =
+    `<span>${h.name}</span><span class="sw">${ramp.map(c => `<span style="background:${c}"></span>`).join("")}</span>
+     <span>${h.labels}</span>
+     <span style="margin-left:12px"><span class="best-key"></span>Best in domain</span>`;
+}
+
+/* ---------- Domain table in Method ---------- */
+function renderDomainTable() {
+  const counts = {};
+  DATA.by_domain.forEach(d => { counts[d.domain_code] = d.n_ratings; });
+  const rows = Object.entries(DATA.domains).map(([code, label]) => `<tr><td>${esc(label)}</td><td class="num">${counts[code]}</td></tr>`).join("");
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  document.getElementById("domain-table").innerHTML =
+    `<thead><tr><th>Domain</th><th class="num">Sentences</th></tr></thead><tbody>${rows}<tr class="total"><td>Total</td><td class="num">${total}</td></tr></tbody>`;
+}
+
+/* ---------- Wiring ---------- */
+function setTabs(attr, value) {
+  document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute("aria-selected", b.dataset[attr] === value));
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+  state.tab = b.dataset.tab; setTabs("tab", state.tab); renderBoard();
+}));
+document.querySelectorAll("[data-heat]").forEach(b => b.addEventListener("click", () => {
+  state.heat = b.dataset.heat; setTabs("heat", state.heat); renderHeat();
+}));
+document.getElementById("copy-bib").addEventListener("click", e => {
+  const text = document.getElementById("bibtex").textContent;
+  const done = () => { e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy BibTeX"), 1500); };
+  try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (err) { /* clipboard not available */ }
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHeat);
+
+document.getElementById("price-note").textContent =
+  `Each provider's published pay-as-you-go price, read on ${DATA.prices_checked} on its own pricing page, applied to what the 211-sentence batch run used. The cost config in the results dataset has each price and its source page.`;
+document.getElementById("tested-note").textContent = `A snapshot of these APIs in ${DATA.tested}. Providers update their models often. Run the benchmark again before you make a purchase decision.`;
+
+renderStats(); renderShortAnswer(); renderBoard(); renderHeat(); renderDomainTable();
+</script>
+</body>
+</html>
