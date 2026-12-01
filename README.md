@@ -12,6 +12,7 @@
 ![Tested: October 2026](https://img.shields.io/badge/tested-Oct%202026-eda100)
 [![License: MIT](https://img.shields.io/badge/license-MIT-e87ba4)](LICENSE)
 [![Research by Riverborn Limited](https://img.shields.io/badge/research%20by-Riverborn%20Limited-0b0b0b)](https://riverborn.com)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728389.svg)](https://doi.org/10.5281/zenodo.24728389)
 
 **A benchmark of 7 hosted Bangla text-to-speech (TTS) models on 211 sentences
 across 12 domains, rated by people for naturalness, compared head to head
@@ -690,12 +691,17 @@ Need help with AI? We'd like to hear from you.
 If you use this benchmark, please cite it using [`CITATION.cff`](CITATION.cff)
 (GitHub's "Cite this repository" button).
 
+DOI (all versions): [10.5281/zenodo.24728389](https://doi.org/10.5281/zenodo.24728389)
+
 ```bibtex
 @software{riverborn2026banglatts,
   title     = {Bangla Text-to-Speech Benchmark: Hosted Bengali TTS APIs Rated for Naturalness, Intelligibility, Latency and Cost},
   author    = {{Riverborn Limited}},
+  publisher = {Zenodo},
   year      = {2026},
-  url       = {https://github.com/riverbornai/bangla-text-to-speech-benchmark}
+  doi       = {10.5281/zenodo.24728389},
+  url       = {https://doi.org/10.5281/zenodo.24728389},
+  note      = {https://github.com/riverbornai/bangla-text-to-speech-benchmark}
 }
 ```
 

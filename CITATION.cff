@@ -3,9 +3,17 @@ message: "If you use this benchmark, please cite it as below."
 title: "Bangla Text-to-Speech Benchmark: Hosted Bengali TTS APIs Rated for Naturalness, Intelligibility, Latency and Cost"
 version: 1.0.0
 date-released: 2026-12-01
+doi: 10.5281/zenodo.24728389
 license: MIT
 repository-code: "https://github.com/riverbornai/bangla-text-to-speech-benchmark"
 url: "https://riverborn.com"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24728389
+    description: "Concept DOI for all versions (Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.24728390
+    description: "DOI for v1.0.0 (Zenodo)"
 keywords:
   - text-to-speech
   - TTS
