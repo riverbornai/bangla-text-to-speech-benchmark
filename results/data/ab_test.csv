@@ -1,0 +1,3 @@
+winner_id,winner,loser_id,loser,winner_wins,loser_wins,comparisons,winner_share_pct,ci95_low_pct,ci95_high_pct
+elevenlabs-v4,ElevenLabs v4,gemini-3-8,Gemini 3.8 Flash,144,67,211,68.2,61.7,74.2
+soniox-prod,Soniox TTS RT v2,sarvem,Sarvam Bulbul v3,192,19,211,91.0,86.4,94.2

@@ -1,0 +1,85 @@
+model_id,model,domain_code,domain,mean_rating,n_ratings,cer_pct
+elevenlabs-v4,ElevenLabs v4,PLN,Plain,4.741,27,0.16
+elevenlabs-v4,ElevenLabs v4,NUM,Numbers,4.714,28,5.03
+elevenlabs-v4,ElevenLabs v4,G2P,Pronunciation,4.750,24,0.72
+elevenlabs-v4,ElevenLabs v4,DOM,Domain messages,4.333,21,0.83
+elevenlabs-v4,ElevenLabs v4,CMX,Code-mixed,4.650,20,8.98
+elevenlabs-v4,ElevenLabs v4,ABR,Abbreviations,4.562,16,4.1
+elevenlabs-v4,ElevenLabs v4,PRS,Prosody,5.000,16,1.8
+elevenlabs-v4,ElevenLabs v4,DTM,Dates and times,4.800,15,6.9
+elevenlabs-v4,ElevenLabs v4,CUR,Currency,4.615,13,15.2
+elevenlabs-v4,ElevenLabs v4,EDG,Edge cases,4.923,13,3.67
+elevenlabs-v4,ElevenLabs v4,PRN,Proper nouns,4.750,12,0.91
+elevenlabs-v4,ElevenLabs v4,LNG,Long-form,5.000,6,2.12
+gemini-3-8,Gemini 3.8 Flash,PLN,Plain,4.704,27,0.47
+gemini-3-8,Gemini 3.8 Flash,NUM,Numbers,4.357,28,5.38
+gemini-3-8,Gemini 3.8 Flash,G2P,Pronunciation,4.708,24,0.72
+gemini-3-8,Gemini 3.8 Flash,DOM,Domain messages,4.524,21,1.34
+gemini-3-8,Gemini 3.8 Flash,CMX,Code-mixed,4.200,20,9.58
+gemini-3-8,Gemini 3.8 Flash,ABR,Abbreviations,4.375,16,4.03
+gemini-3-8,Gemini 3.8 Flash,PRS,Prosody,4.688,16,1.8
+gemini-3-8,Gemini 3.8 Flash,DTM,Dates and times,4.733,15,4.3
+gemini-3-8,Gemini 3.8 Flash,CUR,Currency,4.000,13,14.58
+gemini-3-8,Gemini 3.8 Flash,EDG,Edge cases,4.385,13,3.89
+gemini-3-8,Gemini 3.8 Flash,PRN,Proper nouns,4.583,12,0.91
+gemini-3-8,Gemini 3.8 Flash,LNG,Long-form,5.000,6,1.91
+soniox-prod,Soniox TTS RT v2,PLN,Plain,4.259,27,0.16
+soniox-prod,Soniox TTS RT v2,NUM,Numbers,3.607,28,6.28
+soniox-prod,Soniox TTS RT v2,G2P,Pronunciation,4.208,24,1.08
+soniox-prod,Soniox TTS RT v2,DOM,Domain messages,3.762,21,1.55
+soniox-prod,Soniox TTS RT v2,CMX,Code-mixed,4.550,20,8.53
+soniox-prod,Soniox TTS RT v2,ABR,Abbreviations,3.562,16,5.76
+soniox-prod,Soniox TTS RT v2,PRS,Prosody,4.125,16,1.5
+soniox-prod,Soniox TTS RT v2,DTM,Dates and times,3.133,15,9.85
+soniox-prod,Soniox TTS RT v2,CUR,Currency,4.000,13,17.72
+soniox-prod,Soniox TTS RT v2,EDG,Edge cases,3.231,13,3.67
+soniox-prod,Soniox TTS RT v2,PRN,Proper nouns,4.333,12,0.18
+soniox-prod,Soniox TTS RT v2,LNG,Long-form,3.833,6,2.46
+sarvem,Sarvam Bulbul v3,PLN,Plain,3.741,27,0.16
+sarvem,Sarvam Bulbul v3,NUM,Numbers,2.786,28,5.01
+sarvem,Sarvam Bulbul v3,G2P,Pronunciation,4.208,24,0.9
+sarvem,Sarvam Bulbul v3,DOM,Domain messages,3.286,21,5.11
+sarvem,Sarvam Bulbul v3,CMX,Code-mixed,3.800,20,8.68
+sarvem,Sarvam Bulbul v3,ABR,Abbreviations,2.938,16,6.74
+sarvem,Sarvam Bulbul v3,PRS,Prosody,3.750,16,1.2
+sarvem,Sarvam Bulbul v3,DTM,Dates and times,3.400,15,11.28
+sarvem,Sarvam Bulbul v3,CUR,Currency,2.692,13,15.51
+sarvem,Sarvam Bulbul v3,EDG,Edge cases,4.231,13,5.61
+sarvem,Sarvam Bulbul v3,PRN,Proper nouns,3.917,12,0.91
+sarvem,Sarvam Bulbul v3,LNG,Long-form,3.500,6,2.25
+cartesia-3-6,Cartesia Sonic 3.6,PLN,Plain,3.778,27,0.94
+cartesia-3-6,Cartesia Sonic 3.6,NUM,Numbers,3.214,28,4.75
+cartesia-3-6,Cartesia Sonic 3.6,G2P,Pronunciation,4.083,24,2.52
+cartesia-3-6,Cartesia Sonic 3.6,DOM,Domain messages,2.333,21,2.22
+cartesia-3-6,Cartesia Sonic 3.6,CMX,Code-mixed,3.850,20,10.18
+cartesia-3-6,Cartesia Sonic 3.6,ABR,Abbreviations,2.625,16,7.05
+cartesia-3-6,Cartesia Sonic 3.6,PRS,Prosody,3.250,16,3.52
+cartesia-3-6,Cartesia Sonic 3.6,DTM,Dates and times,2.267,15,14.07
+cartesia-3-6,Cartesia Sonic 3.6,CUR,Currency,2.769,13,18.15
+cartesia-3-6,Cartesia Sonic 3.6,EDG,Edge cases,3.154,13,2.55
+cartesia-3-6,Cartesia Sonic 3.6,PRN,Proper nouns,3.500,12,0.73
+cartesia-3-6,Cartesia Sonic 3.6,LNG,Long-form,3.833,6,2.0
+azure-prod,Azure Neural,PLN,Plain,4.185,27,0.16
+azure-prod,Azure Neural,NUM,Numbers,1.857,28,13.9
+azure-prod,Azure Neural,G2P,Pronunciation,2.917,24,1.08
+azure-prod,Azure Neural,DOM,Domain messages,2.524,21,2.41
+azure-prod,Azure Neural,CMX,Code-mixed,2.700,20,13.58
+azure-prod,Azure Neural,ABR,Abbreviations,1.750,16,9.29
+azure-prod,Azure Neural,PRS,Prosody,3.000,16,1.2
+azure-prod,Azure Neural,DTM,Dates and times,2.133,15,13.45
+azure-prod,Azure Neural,CUR,Currency,2.692,13,13.55
+azure-prod,Azure Neural,EDG,Edge cases,3.385,13,9.18
+azure-prod,Azure Neural,PRN,Proper nouns,3.500,12,0.73
+azure-prod,Azure Neural,LNG,Long-form,2.167,6,2.51
+openai-prod,OpenAI gpt-4o-mini-tts,PLN,Plain,3.370,27,0.31
+openai-prod,OpenAI gpt-4o-mini-tts,NUM,Numbers,1.750,28,15.62
+openai-prod,OpenAI gpt-4o-mini-tts,G2P,Pronunciation,2.792,24,0.9
+openai-prod,OpenAI gpt-4o-mini-tts,DOM,Domain messages,2.476,21,5.31
+openai-prod,OpenAI gpt-4o-mini-tts,CMX,Code-mixed,3.500,20,8.53
+openai-prod,OpenAI gpt-4o-mini-tts,ABR,Abbreviations,2.562,16,4.08
+openai-prod,OpenAI gpt-4o-mini-tts,PRS,Prosody,3.188,16,1.2
+openai-prod,OpenAI gpt-4o-mini-tts,DTM,Dates and times,1.600,15,6.74
+openai-prod,OpenAI gpt-4o-mini-tts,CUR,Currency,2.308,13,16.08
+openai-prod,OpenAI gpt-4o-mini-tts,EDG,Edge cases,3.615,13,6.44
+openai-prod,OpenAI gpt-4o-mini-tts,PRN,Proper nouns,3.250,12,2.56
+openai-prod,OpenAI gpt-4o-mini-tts,LNG,Long-form,2.167,6,2.56

@@ -1,0 +1,8 @@
+model_id,model,billed_chars,audio_minutes,cost_usd_low,cost_usd_high,mean_rating
+elevenlabs-v4,ElevenLabs v4,11542,15.02,0.9234,0.9234,4.711
+gemini-3-8,Gemini 3.8 Flash,11647,17.47,0.2359,0.2359,4.507
+soniox-prod,Soniox TTS RT v2,11426,12.03,0.1430,0.1430,3.915
+sarvem,Sarvam Bulbul v3,9458,12.61,0.2660,0.2956,3.512
+cartesia-3-6,Cartesia Sonic 3.6,14686,13.19,0.5490,0.9546,3.251
+azure-prod,Azure Neural,9458,14.34,,,2.768
+openai-prod,OpenAI gpt-4o-mini-tts,9458,17.71,,,2.720

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "Bangla Text-to-Speech Benchmark: Hosted Bengali TTS APIs Rated for Naturalness, Intelligibility, Latency and Cost"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/riverbornai/bangla-text-to-speech-benchmark"
+url: "https://riverborn.com"
+keywords:
+  - text-to-speech
+  - TTS
+  - speech-synthesis
+  - Bangla
+  - Bengali
+  - benchmark
+authors:
+  - name: "Riverborn Limited"
+    website: "https://riverborn.com"

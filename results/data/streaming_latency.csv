@@ -1,0 +1,8 @@
+run_id,provider,model,voice,region,n_clips,n_ok,ttfb_p50_ms,ttfb_p90_ms,ttfb_p95_ms,ttfb_mean_ms,total_p50_s,total_p90_s,total_p95_s,total_mean_s,rtf_p50,rtf_p95,audio_seconds_mean
+sarvem,sarvam,bulbul:v3,shubh,asia-south1,100,100,37.0,75.4,110.3,61.8,0.612,1.032,1.361,0.818,0.23,0.284,3.579
+cartesia-3-6,cartesia,sonic-3.6,ef191366-f52f-447a-a398-ed8c0f2943a1,us-central1,100,100,122.9,211.4,220.1,142.2,0.408,0.52,0.586,0.476,0.134,0.204,3.645
+soniox-prod,soniox,tts-rt-v2,Adrian,europe-west8,100,100,158.5,179.4,181.7,159.0,1.756,2.851,3.737,2.428,0.676,0.752,3.399
+azure-prod,azure,neural,bn-BD-NabanitaNeural,us-west4,100,100,263.9,322.1,371.7,280.1,0.292,0.348,0.397,0.31,0.087,0.15,4.122
+gemini-3-8,gemini,gemini-3.8-flash-tts,Kore,us-central1,100,100,482.9,601.1,615.9,505.0,1.393,1.767,2.167,1.609,0.359,0.54,4.758
+openai-prod,openai,gpt-4o-mini-tts,alloy,us-west4,100,100,564.4,886.4,1107.6,597.3,1.059,1.57,1.735,1.261,0.26,0.487,5.033
+elevenlabs-v4,elevenlabs,eleven_v4,george,us-central1,100,100,657.8,763.0,816.9,659.7,1.29,1.919,2.414,1.623,0.397,0.481,4.228

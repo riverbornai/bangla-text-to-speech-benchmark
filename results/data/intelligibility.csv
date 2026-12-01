@@ -1,0 +1,8 @@
+rank,model_id,model,cer_pct,wer_pct,cer_strict_pct,perfect_pct,clips_scored,clips_missing
+1,gemini-3-8,Gemini 3.8 Flash,3.43,7.97,8.58,70.6,211,0
+2,elevenlabs-v4,ElevenLabs v4,3.46,7.42,8.34,72.5,211,0
+3,soniox-prod,Soniox TTS RT v2,4.04,8.9,8.93,70.8,209,2
+4,sarvem,Sarvam Bulbul v3,4.47,9.16,9.44,71.1,211,0
+5,cartesia-3-6,Cartesia Sonic 3.6,4.52,9.46,10.6,68.7,211,0
+6,openai-prod,OpenAI gpt-4o-mini-tts,5.41,11.58,11.34,58.8,211,0
+7,azure-prod,Azure Neural,5.93,11.39,11.1,62.6,211,0

@@ -1,0 +1,9 @@
+{
+  "azure": "us-west4",
+  "cartesia": "us-central1",
+  "elevenlabs": "us-central1",
+  "gemini": "us-central1",
+  "openai": "us-west4",
+  "sarvam": "asia-south1",
+  "soniox": "europe-west8"
+}

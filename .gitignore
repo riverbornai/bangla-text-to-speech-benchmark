@@ -1,0 +1,40 @@
+.env
+.env.*
+*-key.json
+*service-account*.json
+local/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# downloaded benchmark audio (scoring/download_audio.py)
+audio/
+
+# Label Studio: Google credentials and its local storage (see label-studio/README.md)
+secrets/
+label-studio-data/
+
+# Raw rating exports, synthesis manifests and generated dashboards/data (not source code)
+data-annotation/annotated-task.json
+data-annotation/gemini-elevenlabs.json
+data-annotation/sarvam-soniox.json
+label-studio/labeling_config_ab.xml
+label-studio/manifests/*
+label-studio/labeling_config.xml
+label-studio/tasks.json
+scoring/audio.json
+scoring/audio_stt_saaras_v4.json
+scoring/azure.json
+scoring/curtesia.json
+scoring/elevenlab-v4.json
+scoring/gemini-3.8-flash.json
+scoring/open-ai.json
+scoring/sarvam.json
+scoring/soniox.json
+scoring/merged_7_models.json
+scoring/rankings_ab.json
+scoring/ab-leaderboard.html
+scoring/stt-leaderboard.html
+scoring/stt-results.json

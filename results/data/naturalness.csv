@@ -1,0 +1,8 @@
+rank,model_id,model,mean_rating,ci95_low,ci95_high,n_ratings
+1,elevenlabs-v4,ElevenLabs v4,4.711,4.538,4.822,211
+2,gemini-3-8,Gemini 3.8 Flash,4.507,4.302,4.658,211
+3,soniox-prod,Soniox TTS RT v2,3.915,3.660,4.137,211
+4,sarvem,Sarvam Bulbul v3,3.512,3.244,3.761,211
+5,cartesia-3-6,Cartesia Sonic 3.6,3.251,2.981,3.512,211
+6,azure-prod,Azure Neural,2.768,2.506,3.038,211
+7,openai-prod,OpenAI gpt-4o-mini-tts,2.720,2.461,2.990,211

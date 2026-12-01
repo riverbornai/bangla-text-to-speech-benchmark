@@ -1,0 +1,8 @@
+rank,model_id,model,mean_seconds_per_sentence,n_sentences
+1,cartesia-3-6,Cartesia Sonic 3.6,0.446,211
+2,azure-prod,Azure Neural,0.518,211
+3,sarvem,Sarvam Bulbul v3,0.875,211
+4,openai-prod,OpenAI gpt-4o-mini-tts,1.296,211
+5,elevenlabs-v4,ElevenLabs v4,1.432,211
+6,gemini-3-8,Gemini 3.8 Flash,2.082,211
+7,soniox-prod,Soniox TTS RT v2,2.490,209
