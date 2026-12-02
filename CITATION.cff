@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this benchmark, please cite it as below."
 title: "Bangla Text-to-Speech Benchmark: Hosted Bengali TTS APIs Rated for Naturalness, Intelligibility, Latency and Cost"
-version: 1.0.0
-date-released: 2026-12-01
+version: 1.0.1
+date-released: 2026-12-02
 doi: 10.5281/zenodo.24728389
 license: MIT
 repository-code: "https://github.com/riverbornai/bangla-text-to-speech-benchmark"

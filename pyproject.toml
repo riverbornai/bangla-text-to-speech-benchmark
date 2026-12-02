@@ -1,6 +1,6 @@
 [project]
 name = "bangla-text-to-speech-benchmark"
-version = "1.0.0"
+version = "1.0.1"
 description = "Benchmark of hosted Bangla (Bengali) text-to-speech APIs: human naturalness ratings, A/B tests, intelligibility (CER), speed, streaming latency and cost."
 readme = "README.md"
 license = "MIT"
