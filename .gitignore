@@ -38,3 +38,6 @@ scoring/rankings_ab.json
 scoring/ab-leaderboard.html
 scoring/stt-leaderboard.html
 scoring/stt-results.json
+
+# Hugging Face release build (hf/build_hf_release.py)
+hf/dist/
