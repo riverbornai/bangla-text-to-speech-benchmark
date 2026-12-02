@@ -23,6 +23,8 @@ Models tested: ElevenLabs v4, Gemini 3.8 Flash TTS, Soniox TTS RT v2, Sarvam
 Bulbul v3, Cartesia Sonic 3.6, Azure Neural and OpenAI gpt-4o-mini-tts.
 Tested in **October–November 2026**.
 
+Results are also on Hugging Face: the [results dataset](https://huggingface.co/datasets/riverborn/bangla-tts-benchmark-results) and an interactive [leaderboard](https://huggingface.co/spaces/riverborn/bangla-tts-leaderboard).
+
 > [!NOTE]
 > **Research by [Riverborn Limited](https://riverborn.com)**, an AI solutions
 > company from Dhaka, Bangladesh. We build agentic AI, generative AI and
