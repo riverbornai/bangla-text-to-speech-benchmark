@@ -659,13 +659,15 @@ Result files:
 
 ## Authors
 
-- **Nasim Uddin**, Riverborn Limited
-- **Md Saiful Azad**, Riverborn Limited
+- **Md Nasim Uddin**, Riverborn Limited
+- **Md Saiful Islam**, Riverborn Limited
+- **Md Nasher Uddin**, Riverborn Limited
+- **Md Akram Sheikh**, Riverborn Limited
 
 ## About Riverborn
 
-This benchmark was designed and run by Nasim Uddin and Md Saiful Azad at
-**[Riverborn Limited](https://riverborn.com)**,
+This benchmark was designed and run by Md Nasim Uddin, Md Saiful Islam,
+Md Nasher Uddin and Md Akram Sheikh at **[Riverborn Limited](https://riverborn.com)**,
 an AI solutions company based in Dhaka, Bangladesh that builds AI systems for
 clients worldwide. We build voice AI products, and we ran this benchmark to
 find out which text-to-speech API actually works for Bangla.
@@ -704,7 +706,7 @@ DOI (all versions): [10.5281/zenodo.24728389](https://doi.org/10.5281/zenodo.247
 ```bibtex
 @software{riverborn2026banglatts,
   title     = {Bangla Text-to-Speech Benchmark: Hosted Bengali TTS APIs Rated for Naturalness, Intelligibility, Latency and Cost},
-  author    = {Uddin, Nasim and Azad, Md Saiful},
+  author    = {Uddin, Md Nasim and Islam, Md Saiful and Uddin, Md Nasher and Sheikh, Md Akram},
   publisher = {Zenodo},
   year      = {2026},
   doi       = {10.5281/zenodo.24728389},
